@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+
+
+</head>
+<body>
+<nav>
+<div style="border: solid 1cap; padding: 4cap; border-radius: 20px; color: rgb(183, 175, 184); background-color: azure; font-family: sans-serif; text-align: center; display: flex; justify-content: space-around;">
+
+    
+    <a href="inicio.html"     style="font-size: xxx-large; color: black; ;"><b>INICIO</b></a>                
+    <a href="momento lineal.html" style="font-size: xxx-large; color: black;"><b>MOMENTO LINEAL</b></a> 
+    <a href="calculos.html" style="font-size: xxx-large; color: black;"><b>CALCULOS</b></a>
+    
+        
+</div>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Simulación 2D — Conservación del Momento Lineal (Tiempo real)</title>
+  <style>
+    body { 
+      background: #111; 
+      color: white; 
+      text-align: center; 
+      font-family: sans-serif; 
+    }
+    canvas { 
+      background: #000; 
+      display: block; 
+      margin: 20px auto; 
+      border: 1px solid #333; 
+    }
+  </style>
+</head>
+<body>
+  <h2>Simulación 2D — Conservación del Momento Lineal</h2>
+  <p>La masa disminuye con el tiempo → la velocidad aumenta (p constante)</p>
+
+  <canvas id="canvas" width="1600" height="400"></canvas>
+
+  <script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+
+    // Parámetros iniciales
+    const p = 40;     // Momento lineal constante
+    let m0 = 20;       // Masa inicial
+    let x = 50;        // Posición inicial
+
+    let startTime = performance.now(); // Marca inicial del tiempo
+    let lastTime = startTime;          // Último tiempo registrado
+
+    function draw(now) {
+      const elapsed = (now - startTime) / 1000; // tiempo en segundos
+      const delta = (now - lastTime) / 1000;    // intervalo entre frames
+      lastTime = now;
+
+      // Masa disminuye con el tiempo (sin llegar a cero)
+      let m = Math.max(1, m0 - elapsed * 1); // más rápido = se nota más
+
+      // Calcular velocidad (v = p / m)
+      const v = p / m;
+
+      // Actualizar posición con el tiempo real
+      x += v * delta * 10; // multiplicamos por 10 para escalar a píxeles
+
+      // Si sale del canvas, reinicia
+      if (x > canvas.width + 20) {
+        startTime = now;
+        lastTime = now;
+        x = -20;
+        m0 = 10;
+      }
+
+      // Dibujar fondo y partícula
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.beginPath();
+      ctx.arc(x, canvas.height / 2, 15, 0, Math.PI * 2);
+      ctx.fillStyle = "cyan";
+      ctx.fill();
+
+      // Dibujar datos
+      ctx.fillStyle = "white";
+      ctx.font = "16px monospace";
+      ctx.fillText(`Tiempo: ${elapsed.toFixed(2)} s`, 20, 30);
+      ctx.fillText(`Masa: ${m.toFixed(2)} kg`, 20, 55);
+      ctx.fillText(`Velocidad: ${v.toFixed(2)} u/s`, 20, 80);
+      ctx.fillText(`Momento lineal: ${p.toFixed(2)} (constante)`, 20, 105);
+
+      requestAnimationFrame(draw);
+    }
+
+    requestAnimationFrame(draw);
+  </script>
+</body>
+</html>
+
+</body>
+</html>
